@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOMMANDO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;min-height:100vh;padding:20px}
+header{text-align:center;padding:30px 0 20px}
+h1{font-size:48px;letter-spacing:4px;color:#00ff88}
+p{color:#aaa;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
+.card{background:#1a1a1a;border:2px solid #222;border-radius:16px;padding:22px 10px;text-align:center;cursor:pointer}
+.card:active{border-color:#00ff88;transform:scale(.97)}
+.card span{font-size:32px;display:block;margin-bottom:8px}
+.card b{font-size:16px}
+#output{background:#111;border:1px solid #333;border-radius:12px;padding:18px;margin-top:20px;min-height:80px;line-height:1.6}
+button{width:100%;background:#00ff88;color:#000;border:0;padding:16px;border-radius:12px;font-size:18px;font-weight:bold;margin-top:15px}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:16px;margin-top:15px}
+</style>
+</head>
+<body>
+<header><h1>KOMMANDO</h1><p>Jou bevel. Jou reëls.</p></header>
+<input id="cmd" placeholder="Tik 'n bevel... bv. Hallo">
+<div class="grid">
+<div class="card" onclick="run('Start')"><span>▶️</span><b>START</b></div>
+<div class="card" onclick="run('Stop')"><span>⏹️</span><b>STOP</b></div>
+<div class="card" onclick="run('Status')"><span>📊</span><b>STATUS</b></div>
+<div class="card" onclick="run('Help')"><span>❓</span><b>HELP</b></div>
+</div>
+<div id="output">👋 Welkom by KOMMANDO! Druk 'n knoppie of tik 'n bevel bo.</div>
+<button onclick="send()">STUUR BEVEL →</button>
+<script>
+function run(x){document.getElementById('output').innerHTML='✅ Bevel ontvang: <b>'+x+'</b><br>🟢 KOMMANDO is reg en werk!';}
+function send(){let v=document.getElementById('cmd').value;if(!v)return alert('Tik eers iets!');document.getElementById('output').innerHTML='⌨️ Jy het getik: <b>'+v+'</b><br>✅ Bevel uitgevoer!';document.getElementById('cmd').value='';}
+</script>
+</body>
+</html>
