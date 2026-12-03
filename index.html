@@ -69,4 +69,8 @@ function checkout(){
  window.open('https://wa.me/27768291060?text='+msg);
 }
 render();
+</script><script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
 </script></body></html>
