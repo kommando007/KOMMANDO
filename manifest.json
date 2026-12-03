@@ -1,11 +1,11 @@
 {
   "name": "KOMMANDO",
   "short_name": "KOMMANDO",
-  "start_url": ".",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0a0a0a",
   "theme_color": "#0a0a0a",
-  "description": "KOMMANDO Outdoor Adventures",
+  "description": "KOMMANDO Outdoor Adventure",
   "icons": [
     {
       "src": "IMG-20261203-WA8639.jpg",
@@ -17,7 +17,7 @@
       "src": "IMG-20261203-WA8639.jpg",
       "sizes": "512x512",
       "type": "image/jpeg",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
