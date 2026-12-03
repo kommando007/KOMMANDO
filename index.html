@@ -1,39 +1,72 @@
 <!DOCTYPE html>
-<html lang="af">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KOMMANDO</title>
+<html lang="af"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kommando App</title><meta name="theme-color" content="#0f172a">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0a0a0a;color:#fff;min-height:100vh;padding:20px}
-header{text-align:center;padding:30px 0 20px}
-h1{font-size:48px;letter-spacing:4px;color:#00ff88}
-p{color:#aaa;margin-top:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
-.card{background:#1a1a1a;border:2px solid #222;border-radius:16px;padding:22px 10px;text-align:center;cursor:pointer}
-.card:active{border-color:#00ff88;transform:scale(.97)}
-.card span{font-size:32px;display:block;margin-bottom:8px}
-.card b{font-size:16px}
-#output{background:#111;border:1px solid #333;border-radius:12px;padding:18px;margin-top:20px;min-height:80px;line-height:1.6}
-button{width:100%;background:#00ff88;color:#000;border:0;padding:16px;border-radius:12px;font-size:18px;font-weight:bold;margin-top:15px}
-input{width:100%;padding:15px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:16px;margin-top:15px}
-</style>
-</head>
-<body>
-<header><h1>KOMMANDO</h1><p>Jou bevel. Jou reëls.</p></header>
-<input id="cmd" placeholder="Tik 'n bevel... bv. Hallo">
-<div class="grid">
-<div class="card" onclick="run('Start')"><span>▶️</span><b>START</b></div>
-<div class="card" onclick="run('Stop')"><span>⏹️</span><b>STOP</b></div>
-<div class="card" onclick="run('Status')"><span>📊</span><b>STATUS</b></div>
-<div class="card" onclick="run('Help')"><span>❓</span><b>HELP</b></div>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f9;padding-bottom:80px}
+header{background:#0f172a;color:#fff;padding:12px;position:sticky;top:0;z-index:10}
+header b{font-size:20px}header span{color:#fbbf24;font-size:11px;display:block}
+.search{display:flex;gap:6px;margin-top:10px}input{flex:1;padding:11px;border-radius:8px;border:0}
+.sbtn{background:#0f766e;color:#fff;border:0;padding:0 16px;border-radius:8px;font-weight:bold}
+.cats{display:flex;gap:8px;overflow:auto;padding:10px;white-space:nowrap}
+.cats button{border:1px solid #ddd;background:#fff;padding:9px 14px;border-radius:20px}
+.cats button.on{background:#0f172a;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px}
+.card{background:#fff;border-radius:12px;padding:10px;text-align:center}
+.card .img{font-size:40px;background:#e0f2fe;border-radius:10px;padding:14px}
+.card h4{margin:8px 0 2px;font-size:14px}.card p{color:#777;font-size:12px;margin:0}.price{color:#dc2626;font-weight:bold;font-size:16px;margin:6px 0}
+.add{background:#0f172a;color:#fff;border:0;width:100%;padding:10px;border-radius:8px;font-weight:bold}
+.cartbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:12px;font-weight:bold}
+.cartbar a{color:#0f172a;text-decoration:none}
+#cartbox{display:none;position:fixed;inset:0;background:#fff;z-index:20;padding:16px;overflow:auto}
+</style></head><body>
+<header><b>KOMMANDO</b><span>OUTDOOR ADVENTURE • FISHING • CAMPING • BOATING • HUNTING</span>
+<div class="search"><input id="q" placeholder="Soek in Kommando... bv Elbe" oninput="filter()"><button class="sbtn" onclick="filter()">SOEK</button></div></header>
+<div class="cats">
+<button class="on" onclick="show('all',this)">Alles</button>
+<button onclick="show('FISHING',this)">🎣 Fishing</button>
+<button onclick="show('CAMPING',this)">⛺ Camping</button>
+<button onclick="show('BOATING',this)">🚤 Boating</button>
+<button onclick="show('HUNTING',this)">🔪 Hunting</button>
 </div>
-<div id="output">👋 Welkom by KOMMANDO! Druk 'n knoppie of tik 'n bevel bo.</div>
-<button onclick="send()">STUUR BEVEL →</button>
+<div class="grid" id="grid"></div>
+<div id="cartbox"><h2>Jou Cart 🛒</h2><div id="items"></div><h3 id="total"></h3>
+<button class="add" style="background:#22c55e" onclick="checkout()">Bestel op WhatsApp</button><br><br>
+<button onclick="document.getElementById('cartbox').style.display='none'">← Terug</button></div>
+<div class="cartbar"><a href="#">🏠 Home</a><a href="#" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</a><a href="https://wa.me/27768291060">💬 WhatsApp</a></div>
 <script>
-function run(x){document.getElementById('output').innerHTML='✅ Bevel ontvang: <b>'+x+'</b><br>🟢 KOMMANDO is reg en werk!';}
-function send(){let v=document.getElementById('cmd').value;if(!v)return alert('Tik eers iets!');document.getElementById('output').innerHTML='⌨️ Jy het getik: <b>'+v+'</b><br>✅ Bevel uitgevoer!';document.getElementById('cmd').value='';}
-</script>
-</body>
-</html>
+let prods=[
+{n:'ELBE CROSS X 6000',c:'FISHING',p:215,e:'🎣'},
+{n:'FISHING ROD 7FT',c:'FISHING',p:499,e:'🎣'},
+{n:'LURE SET 10PC',c:'FISHING',p:199,e:'🐟'},
+{n:'TENT 4-MAN',c:'CAMPING',p:1899,e:'⛺'},
+{n:'CAMPING CHAIR',c:'CAMPING',p:349,e:'🪑'},
+{n:'GAS STOVE',c:'CAMPING',p:549,e:'🔥'},
+{n:'TROLLING MOTOR 55LB',c:'BOATING',p:4999,e:'🚤'},
+{n:'LIFE JACKET',c:'BOATING',p:399,e:'🦺'},
+{n:'HUNTING KNIFE',c:'HUNTING',p:349,e:'🔪'},
+{n:'TORCH LED',c:'HUNTING',p:249,e:'🔦'},
+];
+let cart=[], cat='all';
+function render(){
+ let g=document.getElementById('grid');g.innerHTML='';
+ let q=document.getElementById('q').value.toLowerCase();
+ prods.filter(x=>(cat=='all'||x.c==cat)&&x.n.toLowerCase().includes(q)).forEach((x,i)=>{
+  g.innerHTML+=`<div class="card"><div class="img">${x.e}</div><h4>${x.n}</h4><p>${x.c}</p><div class="price">R${x.p}</div><button class="add" onclick="add(${prods.indexOf(x)})">+ ADD</button></div>`;
+ });
+}
+function show(c,b){cat=c;document.querySelectorAll('.cats button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render()}
+function filter(){render()}
+function add(i){cart.push(prods[i]);document.getElementById('count').innerText=cart.length;alert(prods[i].n+' in cart!')}
+function openCart(){
+ let d=document.getElementById('cartbox');d.style.display='block';
+ let tot=0,html='';cart.forEach(x=>{tot+=x.p;html+=x.n+' - R'+x.p+'<br>'});
+ document.getElementById('items').innerHTML=html||'Cart is leeg';
+ document.getElementById('total').innerText='Totaal: R'+tot;
+}
+function checkout(){
+ let tot=0,msg='Hi Kommando! Ek wil bestel:%0A';cart.forEach(x=>{tot+=x.p;msg+=x.n+' - R'+x.p+'%0A'});
+ msg+='Totaal: R'+tot;
+ window.open('https://wa.me/27768291060?text='+msg);
+}
+render();
+</script></body></html>
